@@ -2,6 +2,14 @@ import * as React from "react"
 
 import { cn } from "@/lib/utils"
 
+/**
+ * Render a styled HTML input element with a standardized set of utility classes.
+ *
+ * @param className - Optional additional CSS class names appended to the default classes
+ * @param type - The input type attribute forwarded to the element (e.g., "text", "password", "file")
+ * @param props - All other native input props forwarded to the underlying element
+ * @returns An input element with merged utility classes, a `data-slot="input"` attribute, and all provided props
+ */
 function Input({ className, type, ...props }: React.ComponentProps<"input">) {
   return (
     <input

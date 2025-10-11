@@ -6,24 +6,46 @@ import { CheckIcon, ChevronDownIcon, ChevronUpIcon } from "lucide-react"
 
 import { cn } from "@/lib/utils"
 
+/**
+ * Renders a Radix UI Select root element and attaches a `data-slot="select"` attribute.
+ *
+ * @param props - Props forwarded to the underlying Radix Select Root
+ * @returns The rendered Select root element with forwarded props
+ */
 function Select({
   ...props
 }: React.ComponentProps<typeof SelectPrimitive.Root>) {
   return <SelectPrimitive.Root data-slot="select" {...props} />
 }
 
+/**
+ * Renders a select group wrapper used to group related select items.
+ *
+ * @returns A React element representing a grouped container for select items
+ */
 function SelectGroup({
   ...props
 }: React.ComponentProps<typeof SelectPrimitive.Group>) {
   return <SelectPrimitive.Group data-slot="select-group" {...props} />
 }
 
+/**
+ * Wraps Radix Select.Value to provide a stable `data-slot="select-value"` attribute while forwarding all props.
+ *
+ * @returns The rendered Select.Value element
+ */
 function SelectValue({
   ...props
 }: React.ComponentProps<typeof SelectPrimitive.Value>) {
   return <SelectPrimitive.Value data-slot="select-value" {...props} />
 }
 
+/**
+ * Renders a styled Select trigger that forwards props to Radix's Select.Trigger and includes a down chevron icon.
+ *
+ * @param size - Controls the trigger height; `"default"` renders the standard height, `"sm"` renders a smaller height.
+ * @returns The rendered Select trigger element with an embedded chevron icon and forwarded props.
+ */
 function SelectTrigger({
   className,
   size = "default",
@@ -50,6 +72,14 @@ function SelectTrigger({
   )
 }
 
+/**
+ * Renders the select dropdown content inside a portal with built-in positioning, alignment, scroll controls, and styling.
+ *
+ * @param position - Positioning strategy for the content. Defaults to `"popper"`.
+ * @param align - Alignment of the content relative to the trigger. Defaults to `"center"`.
+ * @param className - Additional CSS classes to merge with the component's default styling.
+ * @returns The rendered Select content element configured with the given props.
+ */
 function SelectContent({
   className,
   children,
@@ -87,6 +117,11 @@ function SelectContent({
   )
 }
 
+/**
+ * Renders a styled label for the Select component.
+ *
+ * @returns A SelectPrimitive.Label element with muted foreground, padding, small text, the merged `className`, and all other props forwarded.
+ */
 function SelectLabel({
   className,
   ...props
@@ -100,6 +135,16 @@ function SelectLabel({
   )
 }
 
+/**
+ * Renders a styled select option displaying its text and a check indicator when selected.
+ *
+ * The component wraps `SelectPrimitive.Item`, applies consistent layout and interaction styles,
+ * and places a check icon at the end for the selected state.
+ *
+ * @param className - Additional class names to merge with the component's default classes.
+ * @param children - The visible label/content of the select item.
+ * @returns A React element representing a selectable option with an end-aligned check indicator.
+ */
 function SelectItem({
   className,
   children,
@@ -124,6 +169,12 @@ function SelectItem({
   )
 }
 
+/**
+ * Renders a styled horizontal separator used inside the Select dropdown.
+ *
+ * @param className - Additional CSS classes to apply to the separator
+ * @returns The Select separator element
+ */
 function SelectSeparator({
   className,
   ...props
@@ -137,6 +188,12 @@ function SelectSeparator({
   )
 }
 
+/**
+ * Scroll-up control used inside the Select content to scroll the options viewport upward.
+ *
+ * @param props - Props forwarded to the underlying Radix `ScrollUpButton` component.
+ * @returns The rendered ScrollUpButton element for the Select component.
+ */
 function SelectScrollUpButton({
   className,
   ...props
@@ -155,6 +212,12 @@ function SelectScrollUpButton({
   )
 }
 
+/**
+ * Renders a styled select dropdown scroll-down button containing a down chevron.
+ *
+ * @param className - Additional CSS class names to apply to the button container
+ * @returns The rendered SelectPrimitive.ScrollDownButton element
+ */
 function SelectScrollDownButton({
   className,
   ...props
