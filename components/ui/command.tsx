@@ -13,6 +13,14 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog"
 
+/**
+ * Renders a command root element with a standardized data-slot and composed styling.
+ *
+ * Forwards all props to the underlying CommandPrimitive and merges the provided `className`
+ * with the component's default classes.
+ *
+ * @returns The configured CommandPrimitive element with `data-slot="command"` and the combined `className`.
+ */
 function Command({
   className,
   ...props
@@ -29,6 +37,17 @@ function Command({
   )
 }
 
+/**
+ * Renders a Dialog-based command palette containing the Command UI and an optional hidden header.
+ *
+ * Renders a Dialog whose content hosts the Command component with standardized styling and slot attributes.
+ *
+ * @param title - Visible title used for the dialog header (defaults to "Command Palette")
+ * @param description - Visible description used for the dialog header (defaults to "Search for a command to run...")
+ * @param className - Additional className applied to the DialogContent container
+ * @param showCloseButton - When true, the dialog content shows the close button (defaults to `true`)
+ * @returns The Dialog element containing the command palette UI
+ */
 function CommandDialog({
   title = "Command Palette",
   description = "Search for a command to run...",
@@ -60,6 +79,13 @@ function CommandDialog({
   )
 }
 
+/**
+ * Renders the command palette's search input with a leading search icon.
+ *
+ * @param className - Additional CSS classes to merge into the input element
+ * @param props - Additional props forwarded to the underlying input element
+ * @returns The input wrapper element for the command palette
+ */
 function CommandInput({
   className,
   ...props
@@ -82,6 +108,11 @@ function CommandInput({
   )
 }
 
+/**
+ * Container for command palette items that constrains height and enables vertical scrolling.
+ *
+ * @returns A CommandPrimitive.List element configured with a max height, vertical overflow handling, and a `data-slot="command-list"` attribute
+ */
 function CommandList({
   className,
   ...props
@@ -98,6 +129,11 @@ function CommandList({
   )
 }
 
+/**
+ * Renders a styled placeholder when the command list has no items.
+ *
+ * @returns The empty-state element for the command palette
+ */
 function CommandEmpty({
   ...props
 }: React.ComponentProps<typeof CommandPrimitive.Empty>) {
@@ -110,6 +146,12 @@ function CommandEmpty({
   )
 }
 
+/**
+ * Renders a styled group container for related command palette items.
+ *
+ * @param className - Additional CSS class names to merge with the component's default styling
+ * @returns The rendered `CommandPrimitive.Group` element with `data-slot="command-group"` and composed classes
+ */
 function CommandGroup({
   className,
   ...props
@@ -126,6 +168,14 @@ function CommandGroup({
   )
 }
 
+/**
+ * Render a styled separator used between command groups/items in the command palette.
+ *
+ * Renders a CommandPrimitive.Separator with the `data-slot="command-separator"` attribute and built-in styling;
+ * accepts and forwards additional props (including `className`) to customize appearance.
+ *
+ * @returns The separator element for the command UI
+ */
 function CommandSeparator({
   className,
   ...props
@@ -139,6 +189,13 @@ function CommandSeparator({
   )
 }
 
+/**
+ * Renders a command palette item with standardized styling and a `data-slot="command-item"` attribute.
+ *
+ * Merges the provided `className` with the component's default utility classes and forwards remaining props to the underlying item element.
+ *
+ * @returns The rendered command item element.
+ */
 function CommandItem({
   className,
   ...props
@@ -155,6 +212,11 @@ function CommandItem({
   )
 }
 
+/**
+ * Renders a compact, right-aligned label for displaying a keyboard shortcut inside a command item.
+ *
+ * @returns The rendered span element used to display the shortcut content
+ */
 function CommandShortcut({
   className,
   ...props

@@ -5,6 +5,14 @@ import * as LabelPrimitive from "@radix-ui/react-label"
 
 import { cn } from "@/lib/utils"
 
+/**
+ * Render a label element with the component's default styling.
+ *
+ * Merges any provided `className` with the component's default classes and applies all other props to the rendered label element.
+ *
+ * @param className - Additional CSS classes to merge with the default styling
+ * @returns A React element representing the styled label
+ */
 function Label({
   className,
   ...props
